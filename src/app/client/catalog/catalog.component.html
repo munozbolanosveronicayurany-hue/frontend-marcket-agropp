@@ -1,0 +1,67 @@
+<div class="catalog">
+
+  <header class="cat-header">
+    <h1 class="cat-header__title">Catálogo</h1>
+    <select class="cat-header__sort" [(ngModel)]="sort" aria-label="Ordenar por">
+      <option value="nombre">A–Z</option>
+      <option value="precio_asc">Menor precio</option>
+      <option value="precio_desc">Mayor precio</option>
+    </select>
+  </header>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input class="search-input" type="search" placeholder="Buscar café…"
+           [value]="search()" (input)="search.set($any($event.target).value)"
+           aria-label="Buscar producto">
+  </div>
+
+  <!-- Filter chips -->
+  <div class="chips" role="group" aria-label="Filtrar por categoría">
+    @for (f of filters; track f) {
+      <button class="chip" [class.chip--active]="activeFilter() === f" (click)="activeFilter.set(f)">{{ f }}</button>
+    }
+  </div>
+
+  <!-- Results -->
+  <p class="results-count">{{ results().length }} producto{{ results().length !== 1 ? 's' : '' }}</p>
+
+  <div class="product-list">
+    @for (p of results(); track p.id) {
+      <article class="pcard">
+        <div class="pcard__img">
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__cat">{{ p.categoria?.nombre }}</p>
+          <h3 class="pcard__name">{{ p.nombre }}</h3>
+          <p class="pcard__desc">{{ p.descripcion }}</p>
+          <div class="pcard__meta">
+            <span class="pcard__origin"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ p.origen }}</span>
+            <span class="pcard__weight">{{ p.peso }}</span>
+          </div>
+          <div class="pcard__stars" aria-label="{{ p.rating }} estrellas">
+            @for (s of stars(p.rating ?? 0); track $index) {
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            }
+          </div>
+        </div>
+        <div class="pcard__foot">
+          <span class="pcard__price">${{ p.precio | number }}</span>
+          <button class="btn-cart" (click)="addToCart(p)" aria-label="Agregar al carrito">
+            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Agregar
+          </button>
+        </div>
+      </article>
+    }
+
+    @if (results().length === 0) {
+      <div class="empty-state">
+        <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        <p>Sin resultados para tu búsqueda</p>
+      </div>
+    }
+  </div>
+
+</div>

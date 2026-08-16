@@ -1,0 +1,8 @@
+<article class="panel">
+  <header><h2>Resumen de productos</h2><button type="button" class="panel-link">Ver todos</button></header>
+  <div class="product" *ngFor="let product of products">
+    <span class="product__image" aria-hidden="true"></span>
+    <div class="product__info"><strong>{{ product.name }}</strong><small>{{ product.variety }}</small><span aria-label="Producto destacado">★★★★★ <em>{{ product.weight }}</em></span></div>
+    <div class="product__meta"><small>Costo aprox.</small><strong>{{ product.cost }}</strong></div><span class="product__eta">{{ product.eta }}</span>
+  </div>
+</article>

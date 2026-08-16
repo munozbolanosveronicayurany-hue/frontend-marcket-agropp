@@ -1,0 +1,57 @@
+.metric {
+  min-height: 118px;
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 14px 24px rgba(31, 74, 82, 0.13);
+}
+
+.metric--mint {
+  background: linear-gradient(135deg, #a6d8c1, #76c3b9);
+}
+
+.metric--aqua {
+  background: linear-gradient(135deg, #5eaec1, #439aaa);
+}
+
+.metric--teal {
+  background: linear-gradient(135deg, #4db3b7, #3c919d);
+}
+
+.metric--amber {
+  background: linear-gradient(135deg, #ffc760, #f5a947);
+}
+
+.metric--orange {
+  background: linear-gradient(135deg, #f2b443, #e58f35);
+}
+
+.metric__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.metric__icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+}
+
+.metric strong {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.metric small {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}

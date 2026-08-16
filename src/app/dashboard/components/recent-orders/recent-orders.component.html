@@ -1,0 +1,18 @@
+<article class="panel">
+  <header>
+    <h2>Ordenes Recientes</h2>
+    <a href="#">Ver Todos</a>
+  </header>
+
+  <div class="order" *ngFor="let order of orders">
+    <span class="order__thumb"></span>
+    <div>
+      <strong>{{ order.id }}</strong>
+      <small>{{ order.customer }}</small>
+    </div>
+    <div class="order__total">
+      <strong>{{ order.total }}</strong>
+      <small>{{ order.date }}</small>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,201 @@
+<section class="orders-admin">
+  <header class="orders-admin__header">
+    <div>
+      <span class="orders-admin__eyebrow">AdminLTE</span>
+      <h1>Gestión de órdenes</h1>
+      <p>Flujo administrativo conectado con detalle, creación, edición y eliminación sobre la API real.</p>
+    </div>
+    <div class="orders-admin__actions">
+      <button type="button" class="btn btn--ghost" (click)="refresh()" [disabled]="isLoading()">Refrescar</button>
+      <button type="button" class="btn" (click)="startCreate()">Nueva orden</button>
+    </div>
+  </header>
+
+  <section class="orders-kpis">
+    <article class="kpi-card">
+      <span>Total órdenes</span>
+      <strong>{{ totalOrders() }}</strong>
+      <small>Listado sincronizado con <code>GET /api/orders/</code></small>
+    </article>
+    <article class="kpi-card">
+      <span>Órdenes activas</span>
+      <strong>{{ pendingOrders() }}</strong>
+      <small>Pendientes o en verificación</small>
+    </article>
+    <article class="kpi-card">
+      <span>Ingresos estimados</span>
+      <strong>{{ totalRevenue() | currency:'USD':'symbol':'1.0-0' }}</strong>
+      <small>Calculado con subtotales y envío</small>
+    </article>
+  </section>
+
+  <div class="orders-admin__layout">
+    <section class="orders-admin__panel orders-admin__panel--form">
+      <div class="panel-title">
+        <div>
+          <h2>{{ editingId() ? 'Editar orden' : 'Crear orden' }}</h2>
+          <p>Selecciona cliente, estado y productos. La edición usa el endpoint de detalle antes de poblar el formulario.</p>
+        </div>
+        @if (editingId()) {
+          <span class="panel-title__badge">Edición activa</span>
+        }
+      </div>
+
+      <form class="order-form" [formGroup]="form" (ngSubmit)="save()">
+        <div class="order-form__grid">
+          <label>
+            <span>Cliente</span>
+            <select formControlName="id_usuario">
+              @for (user of users(); track user.id) {
+                <option [value]="user.id">{{ user.nombre }} · {{ user.correo }}</option>
+              }
+            </select>
+            <small class="field-note">Alta y edición conectadas con <code>/api/auth/admin/users/</code>.</small>
+          </label>
+
+          <label>
+            <span>Estado</span>
+            <select formControlName="estado">
+              <option value="pendiente">Pendiente</option>
+              <option value="verificando">Verificando</option>
+              <option value="pagado">Pagado</option>
+              <option value="enviado">Enviado</option>
+              <option value="entregado">Entregado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Costo envío</span>
+            <input type="number" formControlName="costo_envio" min="0" />
+          </label>
+
+          <label>
+            <span>Comprobante de pago</span>
+            <input type="text" formControlName="comprobante_pago" placeholder="Referencia o URL" />
+          </label>
+        </div>
+
+        <section class="items-editor" formArrayName="items">
+          <div class="items-editor__header">
+            <div>
+              <h3>Productos de la orden</h3>
+              <p>Disponibles: {{ productHint() }}</p>
+            </div>
+            <button type="button" class="btn btn--ghost" (click)="addLine()">Agregar producto</button>
+          </div>
+
+          <div class="items-editor__table">
+            @for (line of itemsArray.controls; track $index; let i = $index) {
+              <div class="line-row" [formGroupName]="i">
+                <label class="line-row__product">
+                  <span>Producto</span>
+                  <select class="line-row__select" formControlName="id_producto">
+                    @for (product of products(); track product.id) {
+                      <option [value]="product.id">{{ product.nombre }} · {{ product.precio | currency:'USD':'symbol':'1.0-0' }} · stock {{ product.stock }}</option>
+                    }
+                  </select>
+                  <small class="line-row__note">{{ lineProduct(i)?.nombre || 'Sin producto seleccionado' }}</small>
+                  <small class="line-row__note">Precio unitario {{ lineUnitPrice(i) | currency:'USD':'symbol':'1.0-0' }} · stock disponible {{ lineStock(i) }}</small>
+                </label>
+
+                <label class="line-row__qty">
+                  <span>Cantidad</span>
+                  <input type="number" formControlName="cantidad" min="1" />
+                </label>
+
+                <div class="line-row__subtotal">
+                  <span>Subtotal</span>
+                  <strong>{{ lineSubtotal(i) | currency:'USD':'symbol':'1.0-0' }}</strong>
+                </div>
+
+                <div class="line-row__actions">
+                  <button type="button" class="icon-btn" (click)="addLine(line.value.id_producto, line.value.cantidad)">Duplicar</button>
+                  <button type="button" class="icon-btn icon-btn--danger" (click)="removeLine(i)">Eliminar</button>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="order-summary">
+          <div class="order-summary__row"><span>Productos</span><strong>{{ itemsArray.length }}</strong></div>
+          <div class="order-summary__row"><span>Subtotal</span><strong>{{ subtotal() | currency:'USD':'symbol':'1.0-0' }}</strong></div>
+          <div class="order-summary__row"><span>Envío</span><strong>{{ shipping() | currency:'USD':'symbol':'1.0-0' }}</strong></div>
+          <div class="order-summary__row order-summary__row--total"><span>Total</span><strong>{{ total() | currency:'USD':'symbol':'1.0-0' }}</strong></div>
+        </section>
+
+        <div class="order-form__footer">
+          @if (editingId()) {
+            <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancelar</button>
+          }
+          <button type="submit" class="btn" [disabled]="isSubmitting()">
+            {{ editingId() ? 'Guardar cambios' : 'Crear orden' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="orders-admin__panel orders-admin__panel--table">
+      <div class="panel-title">
+        <div>
+          <h2>Órdenes registradas</h2>
+          <p>La tabla consume el listado del backend y el botón editar consulta el detalle individual.</p>
+        </div>
+      </div>
+
+      <div class="orders-table">
+        @for (order of orders(); track order.id) {
+          <article class="order-row" [class.order-row--active]="selected()?.id === order.id">
+            <button type="button" class="order-row__info" (click)="selectOrder(order)">
+              <strong>#{{ order.id }}</strong>
+              <span>{{ order.usuario_nombre || ('Usuario ' + order.id_usuario) }}</span>
+              <small>{{ order.fecha | date:'dd MMM yyyy, HH:mm' }}</small>
+            </button>
+
+            <div class="order-row__meta">
+              <span class="status status--{{ order.estado }}">{{ statusLabel(order.estado) }}</span>
+              <strong>{{ totalOrder(order) | currency:'USD':'symbol':'1.0-0' }}</strong>
+              <small>{{ orderItemsCount(order) }} items · Subtotal {{ subtotalOrder(order) | currency:'USD':'symbol':'1.0-0' }} · Envío {{ (order.costo_envio ?? 0) | currency:'USD':'symbol':'1.0-0' }}</small>
+            </div>
+
+            <div class="order-row__actions">
+              <button type="button" class="icon-btn" (click)="startEdit(order)" [disabled]="isLoadingOrder()">Editar</button>
+              <button type="button" class="icon-btn icon-btn--danger" (click)="remove(order)">Eliminar</button>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <p>No hay órdenes registradas todavía.</p>
+          </div>
+        }
+      </div>
+
+      @if (selected()) {
+        <section class="order-detail-card">
+          <div class="order-detail-card__header">
+            <div>
+              <h3>Detalle de orden #{{ selected()?.id }}</h3>
+              <p>{{ userLabel(selected()!.id_usuario) }}</p>
+            </div>
+            <span class="status status--{{ selected()!.estado }}">{{ statusLabel(selected()!.estado) }}</span>
+          </div>
+
+          <div class="order-detail-card__body">
+            @for (detail of selectedDetails(); track detail.id) {
+              <div class="detail-line">
+                <div>
+                  <strong>{{ detail.nombre_producto || ('Producto ' + detail.id_producto) }}</strong>
+                  <small>{{ detail.cantidad }} x {{ detail.precio_unitario | currency:'USD':'symbol':'1.0-0' }}</small>
+                </div>
+                <strong>{{ (detail.subtotal ?? detail.precio_unitario * detail.cantidad) | currency:'USD':'symbol':'1.0-0' }}</strong>
+              </div>
+            } @empty {
+              <p class="empty-state">Selecciona editar para cargar el detalle completo desde <code>GET /api/orders/:id/</code>.</p>
+            }
+          </div>
+        </section>
+      }
+    </section>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+<section class="placeholder">
+  <article class="placeholder__card">
+    <span class="placeholder__eyebrow">AdminLTE</span>
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+
+    @if (ctaRoute) {
+      <a class="placeholder__cta" [routerLink]="ctaRoute">{{ ctaLabel || 'Ir al módulo' }}</a>
+    }
+  </article>
+</section>

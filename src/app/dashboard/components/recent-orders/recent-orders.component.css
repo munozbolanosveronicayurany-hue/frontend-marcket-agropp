@@ -1,0 +1,58 @@
+.panel {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(70, 93, 101, 0.09);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(42, 68, 74, 0.08);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+a {
+  color: #439aaa;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(70, 93, 101, 0.1);
+}
+
+.order__thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2)),
+    url('/assets/FooterMarcketAgroppPri.png') center / cover;
+}
+
+.order strong,
+.order small {
+  display: block;
+}
+
+.order small {
+  color: #718087;
+  margin-top: 3px;
+}
+
+.order__total {
+  text-align: right;
+}

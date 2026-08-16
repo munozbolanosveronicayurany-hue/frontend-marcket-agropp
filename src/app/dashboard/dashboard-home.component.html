@@ -1,0 +1,18 @@
+<div class="content__heading">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Consulta el estado de tu operación.</p>
+  </div>
+  <span>Actualizado hoy</span>
+</div>
+
+<section class="metrics-grid" aria-label="Indicadores principales">
+  <app-metric-card *ngFor="let metric of metrics()" [metric]="metric" />
+</section>
+
+<section class="dashboard-grid" aria-label="Resumen operativo">
+  <app-sales-chart class="panel-span" [points]="chartPoints()" [trendLabel]="revenueTrendLabel()" [title]="'Ventas - últimos 14 días'" />
+  <app-recent-orders [orders]="recentOrders()" />
+  <app-product-summary class="panel-span" [products]="products()" />
+  <app-monthly-costs [costs]="costs()" [totalLabel]="totalCostsLabel()" />
+</section>

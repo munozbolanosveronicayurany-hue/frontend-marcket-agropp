@@ -1,0 +1,47 @@
+.placeholder {
+  min-height: calc(100vh - 180px);
+  display: grid;
+  place-items: center;
+}
+
+.placeholder__card {
+  width: min(100%, 760px);
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(70, 93, 101, 0.1);
+  box-shadow: 0 20px 45px rgba(42, 68, 74, 0.08);
+}
+
+.placeholder__eyebrow {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(67, 154, 170, 0.12);
+  color: #2e6f7b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.placeholder__card h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.placeholder__card p {
+  margin: 12px 0 0;
+  color: #718087;
+  line-height: 1.6;
+}
+
+.placeholder__cta {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #439aaa, #57b8b7);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}

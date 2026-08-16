@@ -1,0 +1,14 @@
+<section class="dashboard-page">
+  <app-dashboard-sidebar [userName]="userName()" [items]="navigationItems" [currentRoute]="currentRoute()" (logout)="signOut()" />
+
+  <div class="dashboard-main">
+    <header class="topbar" aria-label="Barra superior">
+      <div class="topbar__title"><span class="topbar__icon" aria-hidden="true">▦</span><div><strong>{{ activeSection() }}</strong><small>Panel administrativo MarcketAgropp</small></div></div>
+      <div class="topbar__actions"><button class="icon-button" type="button" aria-label="Notificaciones">●</button><button class="icon-button icon-button--alert" type="button" aria-label="Mensajes">◇</button><span>{{ userName() }}</span><img src="/assets/MarcketAgroppIcono.png" alt="Avatar de {{ userName() }}"></div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</section>

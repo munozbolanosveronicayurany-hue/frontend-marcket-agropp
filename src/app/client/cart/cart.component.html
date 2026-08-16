@@ -1,0 +1,121 @@
+<div class="cart-page">
+
+  <!-- Step indicator -->
+  <header class="cart-header">
+    <h1 class="cart-header__title">Carrito</h1>
+    <div class="steps" aria-label="Pasos del proceso de compra">
+      @for (s of ['cart','address','payment','confirm']; track s) {
+        <span class="step" [class.step--active]="step() === s" [class.step--done]="isDone(s)"></span>
+      }
+    </div>
+  </header>
+
+  <!-- ── STEP: cart ─────────────────────────────────────── -->
+  @if (step() === 'cart') {
+    @if (items().length === 0) {
+      <div class="empty-cart">
+        <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+        <p>Tu carrito está vacío</p>
+        <a routerLink="/app/catalog" class="btn-primary">Explorar catálogo</a>
+      </div>
+    } @else {
+      <ul class="cart-list">
+        @for (item of items(); track item.product.id) {
+          <li class="cart-item">
+            <div class="cart-item__img">
+              <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            </div>
+            <div class="cart-item__info">
+              <p class="cart-item__name">{{ item.product.nombre }}</p>
+              <p class="cart-item__origin">{{ item.product.origen }}</p>
+              <p class="cart-item__price">${{ item.product.precio | number }}</p>
+            </div>
+            <div class="cart-item__qty">
+              <button class="qty-btn" (click)="update(item.product.id, -1)" aria-label="Reducir cantidad">−</button>
+              <span>{{ item.cantidad }}</span>
+              <button class="qty-btn" (click)="update(item.product.id, +1)" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <button class="cart-item__remove" (click)="remove(item.product.id)" aria-label="Eliminar del carrito">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="summary">
+        <div class="summary__row"><span>Subtotal</span><span>${{ subtotal() | number }}</span></div>
+        <div class="summary__row"><span>Envío</span><span>${{ shipping | number }}</span></div>
+        <div class="summary__row summary__row--total"><span>Total</span><span>${{ total() | number }}</span></div>
+      </div>
+
+      <div class="cart-actions">
+        <button class="btn-primary" (click)="goTo('address')">Continuar compra</button>
+      </div>
+    }
+  }
+
+  <!-- ── STEP: address ──────────────────────────────────── -->
+  @if (step() === 'address') {
+    <div class="step-form">
+      <h2 class="step-form__title">Dirección de entrega</h2>
+      <label class="field-label">Nombre completo
+        <input class="field-input" type="text" placeholder="Tu nombre" autocomplete="name">
+      </label>
+      <label class="field-label">Dirección
+        <input class="field-input" type="text" placeholder="Calle 123, Bogotá" autocomplete="street-address">
+      </label>
+      <label class="field-label">Ciudad
+        <input class="field-input" type="text" placeholder="Ciudad" autocomplete="address-level2">
+      </label>
+      <label class="field-label">Teléfono
+        <input class="field-input" type="tel" placeholder="+57 300 000 0000" autocomplete="tel">
+      </label>
+      <div class="step-nav">
+        <button class="btn-ghost" (click)="goTo('cart')">Atrás</button>
+        <button class="btn-primary" (click)="goTo('payment')">Continuar</button>
+      </div>
+    </div>
+  }
+
+  <!-- ── STEP: payment ──────────────────────────────────── -->
+  @if (step() === 'payment') {
+    <div class="step-form">
+      <h2 class="step-form__title">Método de pago</h2>
+      <div class="payment-options">
+        <label class="pay-option pay-option--active">
+          <input type="radio" name="pay" checked hidden>
+          <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+          Tarjeta de crédito / débito
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="pay" hidden>
+          <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+          Transferencia bancaria
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="pay" hidden>
+          <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+          Pago contra entrega
+        </label>
+      </div>
+      <div class="summary">
+        <div class="summary__row summary__row--total"><span>Total a pagar</span><span>${{ total() | number }}</span></div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-ghost" (click)="goTo('address')">Atrás</button>
+        <button class="btn-primary" (click)="placeOrder()">Confirmar orden</button>
+      </div>
+    </div>
+  }
+
+  <!-- ── STEP: confirm ──────────────────────────────────── -->
+  @if (step() === 'confirm') {
+    <div class="confirm-view">
+      <div class="confirm-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+      <h2>¡Orden confirmada!</h2>
+      <p>Tu pedido fue recibido. Te notificaremos cuando sea enviado.</p>
+      <a routerLink="/app/orders" class="btn-primary">Ver mis órdenes</a>
+    </div>
+  }
+
+</div>

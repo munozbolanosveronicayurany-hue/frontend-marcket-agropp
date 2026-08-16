@@ -1,0 +1,39 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg);
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  margin: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.input-icon i {
+  margin-right: 10px;
+  color: var(--primary);
+}
+
+.error input {
+  border: 1px solid var(--error);
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 12px;
+}

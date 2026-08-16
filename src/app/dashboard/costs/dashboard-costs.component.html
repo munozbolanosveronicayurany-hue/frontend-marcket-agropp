@@ -1,0 +1,93 @@
+<section class="admin-page">
+  <header class="admin-page__header">
+    <div>
+      <span class="eyebrow">AdminLTE</span>
+      <h1>Gestión de costos</h1>
+      <p>Registra costos operativos y mantén trazabilidad del gasto.</p>
+    </div>
+    <div class="admin-page__actions">
+      <button type="button" class="btn btn--ghost" (click)="refresh()">Refrescar</button>
+      <button type="button" class="btn" (click)="startCreate()">Nuevo costo</button>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <section class="panel">
+      <div class="panel__title">
+        <h2>{{ editingId() ? 'Editar costo' : 'Crear costo' }}</h2>
+        <p>Campos compatibles con la nueva tabla de costos_operativos.</p>
+      </div>
+
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+        <label class="span-2">
+          <span>Nombre</span>
+          <input type="text" formControlName="nombre" />
+        </label>
+
+        <label>
+          <span>Categoría</span>
+          <input type="text" formControlName="categoria" />
+        </label>
+
+        <label>
+          <span>Monto</span>
+          <input type="number" formControlName="monto" min="0" />
+        </label>
+
+        <label>
+          <span>Fecha</span>
+          <input type="datetime-local" formControlName="fecha" />
+        </label>
+
+        <label>
+          <span>Estado</span>
+          <select formControlName="estado">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </label>
+
+        <label class="span-2">
+          <span>Descripción</span>
+          <textarea formControlName="descripcion" rows="3"></textarea>
+        </label>
+
+        <div class="form-actions span-2">
+          @if (editingId()) {
+            <button type="button" class="btn btn--ghost" (click)="startCreate()">Cancelar</button>
+          }
+          <button type="submit" class="btn" [disabled]="isSubmitting()">
+            {{ editingId() ? 'Guardar cambios' : 'Crear costo' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel--table">
+      <div class="panel__title">
+        <h2>Costos registrados</h2>
+        <p>{{ costs().length }} movimientos cargados desde PostgreSQL.</p>
+      </div>
+
+      <div class="table-list">
+        @for (cost of costs(); track cost.id) {
+          <article class="table-row">
+            <button type="button" class="table-row__main" (click)="edit(cost)">
+              <strong>{{ cost.nombre }}</strong>
+              <span>{{ cost.categoria }}</span>
+              <small>{{ cost.descripcion || 'Sin descripción' }}</small>
+            </button>
+            <div class="table-row__meta">
+              <strong>{{ cost.monto | currency:'USD':'symbol':'1.0-0' }}</strong>
+              <span>{{ cost.fecha | date:'dd MMM yyyy, HH:mm' }}</span>
+            </div>
+            <div class="table-row__actions">
+              <button type="button" class="icon-btn" (click)="edit(cost)">Editar</button>
+              <button type="button" class="icon-btn icon-btn--danger" (click)="remove(cost)">Eliminar</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+</section>

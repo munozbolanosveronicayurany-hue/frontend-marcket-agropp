@@ -1,0 +1,22 @@
+<article class="panel">
+  <header>
+    <h2>Costos del Mes</h2>
+    <a href="#">Ver Todos</a>
+  </header>
+
+  <div class="costs">
+    <div class="donut" aria-label="Total de costos">{{ totalLabel }}</div>
+    <div class="cost-list">
+      <div class="cost-item" *ngFor="let cost of costs">
+        <span [style.background]="cost.color"></span>
+        <strong>{{ cost.label }}</strong>
+        <em>{{ cost.value }}</em>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Total: {{ totalLabel }}</strong>
+    <button type="button">Ver Reporte</button>
+  </footer>
+</article>

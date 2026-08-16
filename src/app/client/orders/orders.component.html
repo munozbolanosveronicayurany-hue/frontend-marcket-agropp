@@ -1,0 +1,90 @@
+<div class="orders-page">
+
+  <!-- ── Lista de órdenes ── -->
+  @if (!selected()) {
+    <header class="page-header">
+      <h1>Mis órdenes</h1>
+    </header>
+
+    @if (orders().length === 0) {
+      <div class="empty-state">
+        <i class="fa-solid fa-rectangle-list" aria-hidden="true"></i>
+        <p>Aún no tienes órdenes</p>
+      </div>
+    } @else {
+      <ul class="order-list">
+        @for (o of orders(); track o.id) {
+          <li class="order-card" (click)="select(o)" role="button" tabindex="0"
+              (keyup.enter)="select(o)" aria-label="Ver detalle de orden #{{o.id}}">
+            <div class="order-card__head">
+              <span class="order-card__id">Orden #{{ o.id }}</span>
+              <span class="order-card__badge status--{{ o.estado }}">{{ label(o.estado) }}</span>
+            </div>
+            <div class="order-card__row">
+              <span class="order-card__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ o.fecha }}</span>
+              <span class="order-card__total">${{ totalOrder(o) | number }}</span>
+            </div>
+            <i class="fa-solid fa-chevron-right order-card__chevron" aria-hidden="true"></i>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <!-- ── Detalle de orden ── -->
+  @if (selected(); as o) {
+    <header class="page-header page-header--back">
+      <button class="back-btn" (click)="back()" aria-label="Volver">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      </button>
+      <h1>Orden #{{ o.id }}</h1>
+      <span class="order-card__badge status--{{ o.estado }}">{{ label(o.estado) }}</span>
+    </header>
+
+    <!-- Tracking -->
+    <div class="tracking-wrap">
+      <div class="tracking">
+        @for (s of steps; track s; let i = $index) {
+          <div class="track-step" [class.track-step--done]="stepIdx(o.estado) >= i">
+            <div class="track-step__dot">
+              @if (stepIdx(o.estado) >= i) {
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              }
+            </div>
+            @if (i < steps.length - 1) { <div class="track-step__line"></div> }
+          </div>
+        }
+      </div>
+      <div class="tracking-labels">
+        @for (s of steps; track s) {
+          <span class="track-label" [class.track-label--active]="o.estado === s">{{ label(s) }}</span>
+        }
+      </div>
+    </div>
+
+    <!-- Order detail items -->
+    <section class="detail-section">
+      <h2 class="detail-title">Productos</h2>
+      <ul class="detail-list">
+        @for (d of o.detalles ?? []; track d.id) {
+          <li class="detail-item">
+            <div class="detail-item__icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
+            <div class="detail-item__info">
+              <p class="detail-item__name">Producto #{{ d.id_producto }}</p>
+              <p class="detail-item__qty">x{{ d.cantidad }}</p>
+            </div>
+            <span class="detail-item__price">${{ d.precio_unitario * d.cantidad | number }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <div class="order-summary">
+      <div class="order-summary__row"><span>Envío</span><span>$5,000</span></div>
+      <div class="order-summary__row order-summary__row--total">
+        <span>Total</span><span>${{ totalOrder(o) + 5000 | number }}</span>
+      </div>
+    </div>
+  }
+
+</div>

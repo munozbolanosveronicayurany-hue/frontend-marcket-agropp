@@ -1,0 +1,33 @@
+<article class="panel chart-panel">
+  <header>
+    <h2>{{ title }}</h2>
+    <span>{{ trendLabel }}</span>
+  </header>
+
+  <div class="chart" aria-label="Grafica de ventas">
+    <div class="chart__axis">
+      <span>500,000</span>
+      <span>300,000</span>
+      <span>0</span>
+    </div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img">
+      <defs>
+        <linearGradient id="salesArea" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#57b8b7" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#57b8b7" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      <polyline [attr.points]="'0,100 ' + polylinePoints + ' 100,100'" fill="url(#salesArea)" stroke="none" />
+      <polyline [attr.points]="polylinePoints" fill="none" stroke="#439aaa" stroke-width="2.2" />
+    </svg>
+  </div>
+
+  <footer>
+    <span>01 abr</span>
+    <span>06 abr</span>
+    <span>09 abr</span>
+    <span>16 abr</span>
+    <span>22 abr</span>
+    <span>24 abr</span>
+  </footer>
+</article>

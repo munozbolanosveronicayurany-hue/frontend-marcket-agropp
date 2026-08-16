@@ -1,0 +1,68 @@
+<div class="home">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-header__brand">
+      <img src="/assets/MarcketAgroppIcono.png" alt="Logo" class="home-header__logo">
+      <span class="home-header__name">MARCKETAGROPP</span>
+    </div>
+    <a routerLink="/app/cart" class="home-header__cart" aria-label="Ir al carrito">
+      <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+    </a>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner" [style.background]="banners[bannerIdx()].color" aria-label="Promociones">
+    <div class="banner__body">
+      <p class="banner__text">{{ banners[bannerIdx()].label }}</p>
+      <a routerLink="/app/catalog" class="banner__cta">{{ banners[bannerIdx()].tag }}</a>
+    </div>
+    <div class="banner__dots">
+      @for (b of banners; track $index) {
+        <span class="banner__dot" [class.banner__dot--active]="$index === bannerIdx()" (click)="bannerIdx.set($index)"></span>
+      }
+    </div>
+    <button class="banner__arrow banner__arrow--prev" (click)="prevBanner()" aria-label="Anterior">‹</button>
+    <button class="banner__arrow banner__arrow--next" (click)="nextBanner()" aria-label="Siguiente">›</button>
+  </section>
+
+  <!-- Search shortcut -->
+  <a routerLink="/app/catalog" class="search-bar" aria-label="Buscar cafés">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <span>Buscar café…</span>
+  </a>
+
+  <!-- Featured products -->
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">Productos destacados</h2>
+      <a routerLink="/app/catalog" class="section__more">Ver más</a>
+    </div>
+
+    <div class="product-grid">
+      @for (p of featured(); track p.id) {
+        <article class="product-card">
+          <div class="product-card__img" [style.background]="'#e8f4f7'">
+            <i class="fa-solid fa-mug-hot product-card__icon" aria-hidden="true"></i>
+          </div>
+          <div class="product-card__body">
+            <p class="product-card__origin">{{ p.origen }}</p>
+            <h3 class="product-card__name">{{ p.nombre }}</h3>
+            <div class="product-card__stars" aria-label="{{ p.rating }} estrellas">
+              @for (s of stars(p.rating ?? 0); track $index) {
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+              }
+            </div>
+            <div class="product-card__foot">
+              <span class="product-card__price">${{ p.precio | number }}</span>
+              <button class="btn-add" (click)="addToCart(p)" aria-label="Agregar {{ p.nombre }} al carrito">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+</div>

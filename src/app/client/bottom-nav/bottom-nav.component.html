@@ -1,0 +1,13 @@
+<nav class="bottom-nav" aria-label="Navegación principal">
+  @for (item of items; track item.route) {
+    <a class="nav-item" [routerLink]="item.route" routerLinkActive="nav-item--active" [attr.aria-label]="item.label">
+      <span class="nav-item__icon-wrap">
+        <i [class]="'fa-solid ' + item.icon" aria-hidden="true"></i>
+        @if (item.label === 'Carrito' && cartCount > 0) {
+          <span class="nav-item__badge">{{ cartCount }}</span>
+        }
+      </span>
+      <span class="nav-item__label">{{ item.label }}</span>
+    </a>
+  }
+</nav>

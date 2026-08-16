@@ -1,0 +1,121 @@
+<section class="admin-page">
+  <header class="admin-page__header">
+    <div>
+      <span class="eyebrow">AdminLTE</span>
+      <h1>Gestión de productos</h1>
+      <p>Alta, edición y eliminación de catálogo con la API real.</p>
+    </div>
+    <div class="admin-page__actions">
+      <button type="button" class="btn btn--ghost" (click)="refresh()">Refrescar</button>
+      <button type="button" class="btn" (click)="startCreate()">Nuevo producto</button>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <section class="panel">
+      <div class="panel__title">
+        <div>
+          <h2>{{ editingId() ? 'Editar producto' : 'Crear producto' }}</h2>
+          <p>Usa los campos del catálogo normalizado para persistir cambios.</p>
+        </div>
+      </div>
+
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+        <label>
+          <span>Usuario</span>
+          <input type="number" formControlName="id_usuario" min="1" />
+        </label>
+
+        <label>
+          <span>Categoría</span>
+          <select formControlName="id_categoria">
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.nombre }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="span-2">
+          <span>Nombre</span>
+          <input type="text" formControlName="nombre" />
+        </label>
+
+        <label class="span-2">
+          <span>Descripción</span>
+          <textarea formControlName="descripcion" rows="3"></textarea>
+        </label>
+
+        <label>
+          <span>Origen</span>
+          <input type="text" formControlName="origen" />
+        </label>
+
+        <label>
+          <span>Peso</span>
+          <input type="text" formControlName="peso" />
+        </label>
+
+        <label>
+          <span>Rating</span>
+          <input type="number" formControlName="rating" min="0" max="5" />
+        </label>
+
+        <label>
+          <span>Precio</span>
+          <input type="number" formControlName="precio" min="0" />
+        </label>
+
+        <label>
+          <span>Stock</span>
+          <input type="number" formControlName="stock" min="0" />
+        </label>
+
+        <label>
+          <span>Estado</span>
+          <select formControlName="estado">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </label>
+
+        <div class="form-actions span-2">
+          @if (editingId()) {
+            <button type="button" class="btn btn--ghost" (click)="startCreate()">Cancelar</button>
+          }
+          <button type="submit" class="btn" [disabled]="isSubmitting()">
+            {{ editingId() ? 'Guardar cambios' : 'Crear producto' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel--table">
+      <div class="panel__title">
+        <div>
+          <h2>Productos registrados</h2>
+          <p>{{ products().length }} productos disponibles en el backend.</p>
+        </div>
+      </div>
+
+      <div class="table-list">
+        @for (product of products(); track product.id) {
+          <article class="table-row">
+            <button type="button" class="table-row__main" (click)="edit(product)">
+              <strong>{{ product.nombre }}</strong>
+              <span>{{ categoryName(product.id_categoria) }} · {{ product.origen || 'Sin origen' }}</span>
+              <small>Stock {{ product.stock }} · Rating {{ product.rating ?? 0 }}</small>
+            </button>
+            <div class="table-row__meta">
+              <strong>{{ product.precio | currency:'USD':'symbol':'1.0-0' }}</strong>
+              <span class="status status--{{ product.estado }}">{{ product.estado }}</span>
+            </div>
+            <div class="table-row__actions">
+              <button type="button" class="icon-btn" (click)="edit(product)">Editar</button>
+              <button type="button" class="icon-btn icon-btn--danger" (click)="remove(product)">Eliminar</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+</section>

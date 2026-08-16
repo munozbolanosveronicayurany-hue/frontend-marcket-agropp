@@ -1,0 +1,8 @@
+<article [class]="'metric ' + toneClass">
+  <div class="metric__top">
+    <span class="metric__icon">{{ metric.icon.slice(0, 1).toUpperCase() }}</span>
+    <span>{{ metric.title }}</span>
+  </div>
+  <strong>{{ metric.value }}</strong>
+  <small>{{ metric.helper }}</small>
+</article>

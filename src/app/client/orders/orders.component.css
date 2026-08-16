@@ -1,0 +1,88 @@
+.orders-page { background: var(--app-background); min-height: 100%; }
+
+/* Header */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 14px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.page-header h1 { font-size: 18px; font-weight: 700; margin: 0; flex: 1; }
+.page-header--back h1 { font-size: 16px; }
+.back-btn { background: none; border: none; font-size: 16px; color: var(--app-ink); cursor: pointer; padding: 0; }
+
+/* Order list */
+.order-list { list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.order-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  cursor: pointer;
+  position: relative;
+  transition: box-shadow .15s;
+}
+.order-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+.order-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.order-card__id   { font-size: 14px; font-weight: 700; color: var(--app-ink); }
+.order-card__row  { display: flex; justify-content: space-between; align-items: center; }
+.order-card__date { font-size: 11px; color: var(--app-muted); display: flex; align-items: center; gap: 5px; }
+.order-card__total{ font-size: 14px; font-weight: 700; color: var(--app-ink); }
+.order-card__chevron { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #d1d5db; font-size: 12px; }
+
+/* Status badges */
+.order-card__badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 99px; text-transform: uppercase; letter-spacing: .3px; }
+.status--pendiente   { background: #fef9c3; color: #854d0e; }
+.status--verificando { background: #dbeafe; color: #1e40af; }
+.status--enviado     { background: #e0f2fe; color: #0369a1; }
+.status--entregado   { background: #dcfce7; color: #15803d; }
+.status--cancelado   { background: #fee2e2; color: #dc2626; }
+
+/* Tracking */
+.tracking-wrap { padding: 24px 20px 0; }
+.tracking { display: flex; align-items: center; }
+.track-step { display: flex; align-items: center; flex: 1; }
+.track-step:last-child { flex: 0; }
+.track-step__dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.track-step--done .track-step__dot { background: #16a34a; border-color: #16a34a; }
+.track-step__line { flex: 1; height: 2px; background: #e5e7eb; transition: background .2s; }
+.track-step--done .track-step__line { background: #16a34a; }
+
+.tracking-labels { display: flex; justify-content: space-between; margin-top: 8px; }
+.track-label { font-size: 9px; color: var(--app-muted); text-align: center; flex: 1; font-weight: 500; }
+.track-label--active { color: var(--ion-color-primary); font-weight: 700; }
+.tracking-labels .track-label:last-child { flex: 0; }
+
+/* Detail */
+.detail-section { padding: 20px 16px 0; }
+.detail-title { font-size: 14px; font-weight: 700; margin: 0 0 12px; color: var(--app-ink); }
+.detail-list  { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.detail-item  { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.detail-item__icon { width: 40px; height: 40px; border-radius: 8px; background: #e8f4f7; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--ion-color-primary); flex-shrink: 0; }
+.detail-item__info { flex: 1; }
+.detail-item__name { font-size: 12px; font-weight: 600; margin: 0; color: var(--app-ink); }
+.detail-item__qty  { font-size: 11px; color: var(--app-muted); margin: 2px 0 0; }
+.detail-item__price{ font-size: 13px; font-weight: 700; color: var(--app-ink); }
+
+/* Order summary */
+.order-summary { margin: 16px; background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+.order-summary__row { display: flex; justify-content: space-between; font-size: 13px; color: var(--app-muted); padding: 4px 0; }
+.order-summary__row--total { font-size: 15px; font-weight: 700; color: var(--app-ink); border-top: 1px solid #e5e7eb; margin-top: 8px; padding-top: 10px; }
+
+/* Empty */
+.empty-state { text-align: center; padding: 80px 20px; color: var(--app-muted); }
+.empty-state .fa-solid { font-size: 56px; opacity: .25; display: block; margin-bottom: 14px; }
+.empty-state p { font-size: 15px; margin: 0; }

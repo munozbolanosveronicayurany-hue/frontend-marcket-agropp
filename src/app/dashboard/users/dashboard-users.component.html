@@ -1,0 +1,91 @@
+<section class="admin-page">
+  <header class="admin-page__header">
+    <div>
+      <span class="eyebrow">AdminLTE</span>
+      <h1>Gestión de usuarios</h1>
+      <p>Control de cuentas, roles y estado desde el backend.</p>
+    </div>
+    <div class="admin-page__actions">
+      <button type="button" class="btn btn--ghost" (click)="refresh()">Refrescar</button>
+      <button type="button" class="btn" (click)="startCreate()">Nuevo usuario</button>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <section class="panel">
+      <div class="panel__title">
+        <h2>{{ editingId() ? 'Editar usuario' : 'Crear usuario' }}</h2>
+        <p>El usuario puede ser administrador o cliente.</p>
+      </div>
+
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+        <label class="span-2">
+          <span>Nombre</span>
+          <input type="text" formControlName="nombre" />
+        </label>
+
+        <label class="span-2">
+          <span>Correo</span>
+          <input type="email" formControlName="correo" />
+        </label>
+
+        <label>
+          <span>Rol</span>
+          <select formControlName="id_rol">
+            <option [value]="1">Administrador</option>
+            <option [value]="2">Cliente</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Estado</span>
+          <select formControlName="estado">
+            <option [ngValue]="true">Activo</option>
+            <option [ngValue]="false">Inactivo</option>
+          </select>
+        </label>
+
+        <label class="span-2">
+          <span>{{ editingId() ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</span>
+          <input type="password" formControlName="contrasena" placeholder="Mínimo 8 caracteres" />
+        </label>
+
+        <div class="form-actions span-2">
+          @if (editingId()) {
+            <button type="button" class="btn btn--ghost" (click)="startCreate()">Cancelar</button>
+          }
+          <button type="submit" class="btn" [disabled]="isSubmitting()">
+            {{ editingId() ? 'Guardar cambios' : 'Crear usuario' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel--table">
+      <div class="panel__title">
+        <h2>Usuarios registrados</h2>
+        <p>{{ users().length }} cuentas disponibles.</p>
+      </div>
+
+      <div class="table-list">
+        @for (user of users(); track user.id) {
+          <article class="table-row">
+            <button type="button" class="table-row__main" (click)="edit(user)">
+              <strong>{{ user.nombre }}</strong>
+              <span>{{ user.correo }}</span>
+              <small>{{ roleLabel(user.id_rol) }} · {{ user.estado ? 'Activo' : 'Inactivo' }}</small>
+            </button>
+            <div class="table-row__meta">
+              <strong>#{{ user.id }}</strong>
+              <span>{{ user.fecha_creacion | date:'dd MMM yyyy' }}</span>
+            </div>
+            <div class="table-row__actions">
+              <button type="button" class="icon-btn" (click)="edit(user)">Editar</button>
+              <button type="button" class="icon-btn icon-btn--danger" (click)="remove(user)">Eliminar</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<main class="auth-page">
+  <section class="login-card" aria-labelledby="register-title">
+    <div class="auth-brand"><img src="/assets/MarcketAgroppIcono.png" class="logo" alt="Logo de MarcketAgropp"><p class="eyebrow">MARCKETAGROPP</p></div>
+    <div class="auth-heading"><h1 id="register-title">Crear cuenta</h1><p>Regístrate para comenzar a gestionar tu mercado.</p></div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group" [class.error]="name?.invalid && (name?.dirty || name?.touched || submitted)">
+        <label for="register-name">Nombre completo</label>
+        <div class="input-custom"><i class="fa fa-user" aria-hidden="true"></i><input id="register-name" type="text" formControlName="name" autocomplete="name" placeholder="Escribe tu nombre" aria-describedby="name-error"></div>
+        <small id="name-error" class="error-text" *ngIf="name?.errors?.['required']">El nombre es obligatorio.</small>
+        <small id="name-error" class="error-text" *ngIf="name?.errors?.['minlength']">Ingresa al menos 3 caracteres.</small>
+      </div>
+      <div class="form-group" [class.error]="email?.invalid && (email?.dirty || email?.touched || submitted)">
+        <label for="register-email">Correo electrónico</label>
+        <div class="input-custom"><i class="fa fa-envelope" aria-hidden="true"></i><input id="register-email" type="email" formControlName="email" autocomplete="email" inputmode="email" placeholder="ejemplo@correo.com" aria-describedby="register-email-error"></div>
+        <small id="register-email-error" class="error-text" *ngIf="email?.invalid && (email?.dirty || email?.touched || submitted)">Ingresa un correo válido.</small>
+      </div>
+      <div class="form-group" [class.error]="password?.invalid && (password?.dirty || password?.touched || submitted)">
+        <label for="register-password">Contraseña</label>
+        <div class="input-custom"><i class="fa fa-lock" aria-hidden="true"></i><input id="register-password" [type]="showPassword ? 'text' : 'password'" formControlName="password" autocomplete="new-password" placeholder="Crea una contraseña" aria-describedby="register-password-error"><button class="password-toggle" type="button" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"><i class="fa" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword" aria-hidden="true"></i></button></div>
+        <div class="strength-bar" *ngIf="password?.value" aria-label="Indicador de seguridad de contraseña"><div [class.active]="(password?.value?.length || 0) >= 2"></div><div [class.active]="(password?.value?.length || 0) >= 4"></div><div [class.active]="(password?.value?.length || 0) >= 6"></div><div [class.active]="(password?.value?.length || 0) >= 8"></div><span>{{ (password?.value?.length || 0) >= 8 ? 'Segura' : 'En progreso' }}</span></div>
+        <small id="register-password-error" class="error-text" *ngIf="password?.invalid && (password?.dirty || password?.touched || submitted)">Debe tener al menos 8 caracteres.</small>
+      </div>
+      <button class="btn-login" type="submit">Crear cuenta</button>
+      <p class="auth-footer">¿Ya tienes una cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    </form>
+  </section>
+</main>

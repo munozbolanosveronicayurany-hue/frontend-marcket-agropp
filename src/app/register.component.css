@@ -1,0 +1,4 @@
+@import './login.component.css';
+.auth-page { padding-top: 28px; }
+.auth-brand { display: grid; justify-items: center; gap: 8px; }
+.auth-brand .logo { width: 68px; height: 68px; box-shadow: none; }
